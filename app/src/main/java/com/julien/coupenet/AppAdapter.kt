@@ -1,0 +1,40 @@
+package com.julien.coupenet
+
+import android.view.LayoutInflater
+import android.view.ViewGroup
+import androidx.recyclerview.widget.RecyclerView
+import com.julien.coupenet.databinding.ItemAppBinding
+
+class AppAdapter(
+    private val isBlocked: (String) -> Boolean,
+    private val onToggle: (AppInfo, Boolean) -> Unit,
+) : RecyclerView.Adapter<AppAdapter.Holder>() {
+
+    private var items: List<AppInfo> = emptyList()
+
+    fun submit(list: List<AppInfo>) {
+        items = list
+        notifyDataSetChanged()
+    }
+
+    override fun getItemCount() = items.size
+
+    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int) =
+        Holder(ItemAppBinding.inflate(LayoutInflater.from(parent.context), parent, false))
+
+    override fun onBindViewHolder(holder: Holder, position: Int) {
+        val app = items[position]
+        with(holder.b) {
+            icon.setImageDrawable(app.icon)
+            label.text = app.label
+            pkg.text = if (app.usesInternet) app.packageName
+            else root.context.getString(R.string.no_internet_permission, app.packageName)
+            check.setOnCheckedChangeListener(null)
+            check.isChecked = isBlocked(app.packageName)
+            check.setOnCheckedChangeListener { _, checked -> onToggle(app, checked) }
+            root.setOnClickListener { check.toggle() }
+        }
+    }
+
+    class Holder(val b: ItemAppBinding) : RecyclerView.ViewHolder(b.root)
+}
