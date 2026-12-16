@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Coupe-Net</string>
+    <string name="app_name">Android Blocker</string>
     <string name="status_on">🔒 Blocage actif</string>
     <string name="status_off">🌐 Blocage désactivé</string>
     <string name="action_enable">Activer le blocage</string>

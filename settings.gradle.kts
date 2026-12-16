@@ -12,5 +12,5 @@ dependencyResolutionManagement {
         mavenCentral()
     }
 }
-rootProject.name = "CoupeNet"
+rootProject.name = "AndroidBlocker"
 include(":app")

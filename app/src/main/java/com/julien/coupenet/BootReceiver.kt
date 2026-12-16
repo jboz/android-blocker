@@ -29,6 +29,6 @@ class BootReceiver : BroadcastReceiver() {
     }
 
     companion object {
-        private const val TAG = "CoupeNet"
+        private const val TAG = "AndroidBlocker"
     }
 }

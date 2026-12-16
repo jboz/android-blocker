@@ -1,9 +1,9 @@
-# Coupe-Net
+# Android Blocker
 
 Application Android (sans root) qui coupe l'accès Internet (Wi‑Fi **et** données mobiles) des applications que tu choisis.
 
 ## Utilisation
-1. Ouvre **Coupe-Net**, recherche une appli et active son interrupteur (les applis cochées remontent en haut de la liste).
+1. Ouvre **Android Blocker**, recherche une appli et active son interrupteur (les applis cochées remontent en haut de la liste).
 2. Appuie sur **Activer le blocage** et accepte la demande de connexion VPN d'Android (une seule fois).
 3. Les applis sélectionnées n'ont plus Internet ; les autres ne sont pas affectées.
    Tu peux cocher/décocher pendant que le blocage est actif : c'est appliqué immédiatement.
@@ -18,9 +18,9 @@ aucun serveur externe n'est utilisé.
 
 Limites :
 - Android n'autorise qu'un seul VPN à la fois (incompatible avec un autre VPN actif).
-- Pour un blocage qui résiste à tout, active dans *Paramètres › Réseau › VPN › Coupe-Net* l'option
+- Pour un blocage qui résiste à tout, active dans *Paramètres › Réseau › VPN › Android Blocker* l'option
   **VPN permanent** (« Always-on ») : c'est la méthode recommandée pour restaurer le blocage après redémarrage.
-  Coupe-Net tente aussi de le relancer au démarrage, mais Android peut refuser le démarrage d'un service en arrière-plan.
+  Android Blocker tente aussi de le relancer au démarrage, mais Android peut refuser le démarrage d'un service en arrière-plan.
 
 ## Compiler / installer
 ```bash
@@ -36,7 +36,7 @@ il compile l'APK signé et publie une release GitHub `v1.0.<n>` (`n` = numéro d
 À faire une seule fois : créer une clé de signature **et la garder précieusement** (sans elle, plus de mise à jour possible) :
 ```bash
 keytool -genkeypair -keystore coupenet-release.jks -alias coupenet \
-  -keyalg RSA -keysize 4096 -validity 10000 -dname "CN=Coupe-Net"
+  -keyalg RSA -keysize 4096 -validity 10000 -dname "CN=Android Blocker"
 ```
 Puis ajouter les secrets du dépôt (*Settings › Secrets and variables › Actions*), par exemple avec `gh` :
 ```bash

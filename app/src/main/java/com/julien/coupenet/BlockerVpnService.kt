@@ -92,7 +92,7 @@ class BlockerVpnService : VpnService() {
         val old = tun
         tun = newTun
         drainThread?.interrupt()
-        drainThread = Thread({ drain(newTun) }, "coupenet-drain").apply { start() }
+        drainThread = Thread({ drain(newTun) }, "android-blocker-drain").apply { start() }
         try { old?.close() } catch (_: IOException) {}
 
         Prefs.setEnabled(this, true)
@@ -129,7 +129,7 @@ class BlockerVpnService : VpnService() {
     }
 
     companion object {
-        private const val TAG = "CoupeNet"
+        private const val TAG = "AndroidBlocker"
         const val ACTION_START = "com.julien.coupenet.START"
         const val ACTION_STOP = "com.julien.coupenet.STOP"
         const val ACTION_STATE_CHANGED = "com.julien.coupenet.STATE_CHANGED"

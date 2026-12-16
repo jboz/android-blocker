@@ -50,9 +50,9 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          APK="coupenet-${VERSION_NAME}.apk"
+          APK="android-blocker-${VERSION_NAME}.apk"
           cp app/build/outputs/apk/release/app-release.apk "$APK"
           gh release create "v${VERSION_NAME}" "$APK" \
             --target "$GITHUB_SHA" \
-            --title "Coupe-Net ${VERSION_NAME}" \
+            --title "Android Blocker ${VERSION_NAME}" \
             --generate-notes
