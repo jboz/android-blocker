@@ -1,6 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="blocked">#C62828</color>
-    <color name="allowed">#2E7D32</color>
-    <color name="brand">#C62828</color>
+    <color name="console">#082B38</color>
+    <color name="mint">#8AF2D3</color>
+    <color name="mango">#FFD166</color>
+    <color name="console_text">#F1FCFF</color>
+    <color name="console_muted">#B7D5DF</color>
+
+    <color name="screen">#F0F8F9</color>
+    <color name="surface">#FFFFFF</color>
+    <color name="surface_text">#102F3A</color>
+    <color name="surface_variant">#D9ECEE</color>
+    <color name="surface_muted">#3F5962</color>
+    <color name="accent">#006858</color>
+    <color name="on_accent">#FFFFFF</color>
+    <color name="outline">#607A83</color>
 </resources>

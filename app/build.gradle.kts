@@ -1,6 +1,5 @@
 plugins {
     id("com.android.application")
-    id("org.jetbrains.kotlin.android")
 }
 
 // Release signing comes from the environment (GitHub secrets in CI).
@@ -43,10 +42,6 @@ android {
     buildFeatures {
         viewBinding = true
     }
-}
-
-kotlin {
-    jvmToolchain(17)
 }
 
 dependencies {

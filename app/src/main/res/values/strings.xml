@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Android Blocker</string>
-    <string name="status_on">🔒 Blocage actif</string>
-    <string name="status_off">🌐 Blocage désactivé</string>
+    <string name="status_on">Blocage actif</string>
+    <string name="status_off">Blocage désactivé</string>
     <string name="action_enable">Activer le blocage</string>
     <string name="action_disable">Désactiver le blocage</string>
     <string name="clear_all">Tout décocher</string>
@@ -10,12 +10,14 @@
     <string name="only_blocked">Sélection uniquement</string>
     <string name="show_system">Applis système</string>
     <string name="empty">Aucune application trouvée</string>
-    <string name="block_switch">Bloquer Internet</string>
+    <string name="open_app">Ouvrir %1$s</string>
+    <string name="open_app_failed">Impossible d\'ouvrir %1$s</string>
+    <string name="block_switch">Bloquer Internet pour %1$s</string>
     <string name="no_internet_permission">%1$s · sans accès Internet</string>
     <string name="select_first">Sélectionne d\'abord au moins une application</string>
     <string name="vpn_permission_denied">Autorisation VPN refusée : le blocage ne peut pas démarrer</string>
     <plurals name="selected_count">
-        <item quantity="one">%d application sans Internet</item>
-        <item quantity="other">%d applications sans Internet</item>
+        <item quantity="one">%d application sélectionnée</item>
+        <item quantity="other">%d applications sélectionnées</item>
     </plurals>
 </resources>

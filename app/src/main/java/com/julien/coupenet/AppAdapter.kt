@@ -2,12 +2,15 @@ package com.julien.coupenet
 
 import android.view.LayoutInflater
 import android.view.ViewGroup
+import androidx.appcompat.widget.TooltipCompat
+import androidx.core.view.isVisible
 import androidx.recyclerview.widget.RecyclerView
 import com.julien.coupenet.databinding.ItemAppBinding
 
 class AppAdapter(
     private val isBlocked: (String) -> Boolean,
     private val onToggle: (AppInfo, Boolean) -> Unit,
+    private val onOpen: (AppInfo) -> Unit,
 ) : RecyclerView.Adapter<AppAdapter.Holder>() {
 
     private var items: List<AppInfo> = emptyList()
@@ -29,6 +32,12 @@ class AppAdapter(
             label.text = app.label
             pkg.text = if (app.usesInternet) app.packageName
             else root.context.getString(R.string.no_internet_permission, app.packageName)
+            openApp.isVisible = app.canOpen
+            val openLabel = root.context.getString(R.string.open_app, app.label)
+            openApp.contentDescription = openLabel
+            TooltipCompat.setTooltipText(openApp, openLabel)
+            openApp.setOnClickListener { onOpen(app) }
+            check.contentDescription = root.context.getString(R.string.block_switch, app.label)
             check.setOnCheckedChangeListener(null)
             check.isChecked = isBlocked(app.packageName)
             check.setOnCheckedChangeListener { _, checked -> onToggle(app, checked) }

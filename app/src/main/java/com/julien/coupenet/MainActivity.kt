@@ -1,6 +1,7 @@
 package com.julien.coupenet
 
 import android.Manifest
+import android.content.ActivityNotFoundException
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
@@ -13,9 +14,13 @@ import android.os.Build
 import android.os.Bundle
 import android.view.View
 import android.widget.Toast
+import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.updatePadding
 import androidx.core.widget.addTextChangedListener
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.julien.coupenet.databinding.ActivityMainBinding
@@ -46,7 +51,24 @@ class MainActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        enableEdgeToEdge()
         b = ActivityMainBinding.inflate(layoutInflater)
+        val paddingLeft = b.root.paddingLeft
+        val paddingTop = b.root.paddingTop
+        val paddingRight = b.root.paddingRight
+        ViewCompat.setOnApplyWindowInsetsListener(b.root) { view, windowInsets ->
+            val insets = windowInsets.getInsets(
+                WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.displayCutout() or
+                    WindowInsetsCompat.Type.ime()
+            )
+            view.updatePadding(
+                left = paddingLeft + insets.left,
+                top = paddingTop + insets.top,
+                right = paddingRight + insets.right,
+                bottom = insets.bottom,
+            )
+            WindowInsetsCompat.CONSUMED
+        }
         setContentView(b.root)
 
         blocked += Prefs.blocked(this)
@@ -54,6 +76,7 @@ class MainActivity : AppCompatActivity() {
         adapter = AppAdapter(
             isBlocked = { it in blocked },
             onToggle = { app, checked -> onAppToggled(app, checked) },
+            onOpen = ::openApp,
         )
         b.list.layoutManager = LinearLayoutManager(this)
         b.list.adapter = adapter
@@ -110,6 +133,7 @@ class MainActivity : AppCompatActivity() {
                             (ai.flags and ApplicationInfo.FLAG_UPDATED_SYSTEM_APP) == 0,
                         usesInternet = p.requestedPermissions
                             ?.contains(Manifest.permission.INTERNET) == true,
+                        canOpen = pm.getLaunchIntentForPackage(p.packageName) != null,
                     )
                 }
                 .sortedBy { it.label.lowercase() }
@@ -120,6 +144,21 @@ class MainActivity : AppCompatActivity() {
                 applyFilter()
             }
         }
+    }
+
+    private fun openApp(app: AppInfo) {
+        val intent = packageManager.getLaunchIntentForPackage(app.packageName)
+        if (intent != null) {
+            try {
+                startActivity(intent)
+                return
+            } catch (_: ActivityNotFoundException) {
+                // The app may have changed since the list was loaded.
+            } catch (_: SecurityException) {
+                // Android can restrict launching apps in managed environments.
+            }
+        }
+        Toast.makeText(this, getString(R.string.open_app_failed, app.label), Toast.LENGTH_SHORT).show()
     }
 
     private fun applyFilter() {
@@ -191,7 +230,7 @@ class MainActivity : AppCompatActivity() {
     private fun refreshState() {
         val on = Prefs.isEnabled(this)
         b.status.text = getString(if (on) R.string.status_on else R.string.status_off)
-        b.status.setTextColor(ContextCompat.getColor(this, if (on) R.color.blocked else R.color.allowed))
+        b.status.setTextColor(ContextCompat.getColor(this, if (on) R.color.mango else R.color.mint))
         b.toggle.text = getString(if (on) R.string.action_disable else R.string.action_enable)
     }
 }

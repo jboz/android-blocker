@@ -8,4 +8,5 @@ data class AppInfo(
     val icon: Drawable,
     val isSystem: Boolean,
     val usesInternet: Boolean,
+    val canOpen: Boolean,
 )

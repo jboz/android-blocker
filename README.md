@@ -2,6 +2,12 @@
 
 Application Android (sans root) qui coupe l'accès Internet (Wi‑Fi **et** données mobiles) des applications que tu choisis.
 
+## Aperçu
+
+| Mode clair | Mode sombre |
+| :---: | :---: |
+| <img src="docs/screenshots/android-blocker-clair.png" alt="Android Blocker en mode clair, blocage désactivé et liste des applications" width="280"> | <img src="docs/screenshots/android-blocker-sombre.png" alt="Android Blocker en mode sombre, blocage actif et applications sélectionnées" width="280"> |
+
 ## Utilisation
 1. Ouvre **Android Blocker**, recherche une appli et active son interrupteur (les applis cochées remontent en haut de la liste).
 2. Appuie sur **Activer le blocage** et accepte la demande de connexion VPN d'Android (une seule fois).
@@ -10,6 +16,10 @@ Application Android (sans root) qui coupe l'accès Internet (Wi‑Fi **et** donn
 4. **Désactiver le blocage** ou **Tout décocher** rétablit l'accès.
 
 Filtres : « Sélection uniquement » et « Applis système ».
+
+La flèche à côté de l’interrupteur ouvre l’application directement, sans modifier
+sa sélection ni désactiver son blocage. Elle n’apparaît que pour les applications
+qui peuvent être lancées.
 
 ## Fonctionnement
 L'appli crée un **VPN local** (`VpnService`) qui n'englobe *que* les applis sélectionnées
@@ -27,7 +37,9 @@ Limites :
 ./gradlew assembleDebug
 adb install -r app/build/outputs/apk/debug/app-debug.apk
 ```
-Prérequis : JDK 17+, Android SDK (plateforme 36). Android 7.0 (API 24) minimum.
+Prérequis : Android SDK (plateforme 36) et JDK 17 ou 25 pour exécuter le wrapper Gradle 9.3.1.
+Dans Android Studio, sélectionne ce JDK dans **Paramètres › Build, Execution, Deployment › Build Tools › Gradle › Gradle JDK**.
+En ligne de commande, utilise `JAVA_HOME`. Le code reste compilé pour Java 17 et l’appli prend toujours en charge Android 7.0 (API 24) minimum.
 
 ## Release automatique (GitHub Actions)
 Chaque push/merge sur `main` lance [.github/workflows/release.yml](.github/workflows/release.yml) :
