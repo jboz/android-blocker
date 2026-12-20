@@ -16,6 +16,14 @@
     <string name="no_internet_permission">%1$s · sans accès Internet</string>
     <string name="select_first">Sélectionne d\'abord au moins une application</string>
     <string name="vpn_permission_denied">Autorisation VPN refusée : le blocage ne peut pas démarrer</string>
+    <string name="more_options">Plus d’options</string>
+    <string name="update_check">Vérifier les mises à jour</string>
+    <string name="update_check_in_progress">Recherche de mises à jour…</string>
+    <string name="update_up_to_date">Android Blocker est à jour</string>
+    <string name="update_check_failed">Impossible de vérifier les mises à jour. Réessaie depuis le menu.</string>
+    <string name="update_available">Nouvelle version disponible : %1$s</string>
+    <string name="update_download">Télécharger l’APK</string>
+    <string name="update_download_open_failed">Impossible d’ouvrir le lien de téléchargement</string>
     <plurals name="selected_count">
         <item quantity="one">%d application sélectionnée</item>
         <item quantity="other">%d applications sélectionnées</item>

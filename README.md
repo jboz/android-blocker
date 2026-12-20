@@ -21,10 +21,19 @@ La flèche à côté de l’interrupteur ouvre l’application directement, sans
 sa sélection ni désactiver son blocage. Elle n’apparaît que pour les applications
 qui peuvent être lancées.
 
+### Mises à jour
+
+À l’ouverture, Android Blocker consulte la dernière version stable sur GitHub au plus
+une fois toutes les 24 h. Le menu **Plus d’options › Vérifier les mises à jour** permet
+de relancer la vérification sans attendre. Si une version plus récente est disponible,
+**Télécharger l’APK** ouvre le lien direct du fichier dans le navigateur. L’appli ne
+télécharge et n’installe rien automatiquement. Sans connexion, le blocage continue de
+fonctionner.
+
 ## Fonctionnement
 L'appli crée un **VPN local** (`VpnService`) qui n'englobe *que* les applis sélectionnées
-(`addAllowedApplication`). Tout leur trafic (IPv4, IPv6, DNS) est lu puis jeté : rien ne sort du téléphone,
-aucun serveur externe n'est utilisé.
+(`addAllowedApplication`). Tout leur trafic (IPv4, IPv6, DNS) est lu puis jeté sur le téléphone :
+le VPN ne le transmet à aucun serveur.
 
 Limites :
 - Android n'autorise qu'un seul VPN à la fois (incompatible avec un autre VPN actif).

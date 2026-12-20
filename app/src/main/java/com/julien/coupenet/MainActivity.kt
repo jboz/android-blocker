@@ -17,7 +17,9 @@ import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
+import androidx.appcompat.widget.PopupMenu
 import androidx.core.content.ContextCompat
+import androidx.core.net.toUri
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.updatePadding
@@ -47,6 +49,17 @@ class MainActivity : AppCompatActivity() {
 
     private val stateReceiver = object : BroadcastReceiver() {
         override fun onReceive(context: Context, intent: Intent) = refreshState()
+    }
+
+    private val onUpdateCheckCompleted: (UpdateChecker.Completion) -> Unit = { completion ->
+        renderAvailableUpdate()
+        if (completion.userRequested) {
+            when (completion.outcome) {
+                UpdateChecker.Outcome.AVAILABLE -> Unit
+                UpdateChecker.Outcome.UP_TO_DATE -> showUpdateMessage(R.string.update_up_to_date)
+                UpdateChecker.Outcome.FAILED -> showUpdateMessage(R.string.update_check_failed)
+            }
+        }
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -86,6 +99,7 @@ class MainActivity : AppCompatActivity() {
         b.onlyBlocked.setOnCheckedChangeListener { _, _ -> applyFilter() }
         b.toggle.setOnClickListener { onToggleClicked() }
         b.clearAll.setOnClickListener { clearSelection() }
+        b.moreOptions.setOnClickListener { showOptionsMenu() }
 
         loadApps()
     }
@@ -97,9 +111,13 @@ class MainActivity : AppCompatActivity() {
             ContextCompat.RECEIVER_NOT_EXPORTED,
         )
         refreshState()
+        UpdateChecker.onCompletion = onUpdateCheckCompleted
+        renderAvailableUpdate()
+        UpdateChecker.check(this, manual = false)
     }
 
     override fun onStop() {
+        if (UpdateChecker.onCompletion === onUpdateCheckCompleted) UpdateChecker.onCompletion = null
         unregisterReceiver(stateReceiver)
         super.onStop()
     }
@@ -159,6 +177,45 @@ class MainActivity : AppCompatActivity() {
             }
         }
         Toast.makeText(this, getString(R.string.open_app_failed, app.label), Toast.LENGTH_SHORT).show()
+    }
+
+    private fun showOptionsMenu() {
+        PopupMenu(this, b.moreOptions).apply {
+            inflate(R.menu.main_options)
+            setOnMenuItemClickListener { item ->
+                if (item.itemId != R.id.checkForUpdates) return@setOnMenuItemClickListener false
+                showUpdateMessage(R.string.update_check_in_progress)
+                UpdateChecker.check(this@MainActivity, manual = true)
+                true
+            }
+            show()
+        }
+    }
+
+    private fun renderAvailableUpdate() {
+        val release = UpdateChecker.availableUpdate(this)
+        b.updateBanner.visibility = if (release == null) View.GONE else View.VISIBLE
+        if (release == null) {
+            b.downloadUpdate.setOnClickListener(null)
+            return
+        }
+        b.updateAvailable.text = getString(R.string.update_available, release.versionName)
+        b.downloadUpdate.setOnClickListener {
+            try {
+                startActivity(
+                    Intent(Intent.ACTION_VIEW, release.downloadUrl.toUri())
+                        .addCategory(Intent.CATEGORY_BROWSABLE),
+                )
+            } catch (_: ActivityNotFoundException) {
+                showUpdateMessage(R.string.update_download_open_failed)
+            } catch (_: SecurityException) {
+                showUpdateMessage(R.string.update_download_open_failed)
+            }
+        }
+    }
+
+    private fun showUpdateMessage(message: Int) {
+        Toast.makeText(this, message, Toast.LENGTH_SHORT).show()
     }
 
     private fun applyFilter() {
