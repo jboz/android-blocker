@@ -1,11 +1,11 @@
-package com.julien.coupenet
+package com.banan4.androidblocker
 
 import android.view.LayoutInflater
 import android.view.ViewGroup
 import androidx.appcompat.widget.TooltipCompat
 import androidx.core.view.isVisible
 import androidx.recyclerview.widget.RecyclerView
-import com.julien.coupenet.databinding.ItemAppBinding
+import com.banan4.androidblocker.databinding.ItemAppBinding
 
 class AppAdapter(
     private val isBlocked: (String) -> Boolean,

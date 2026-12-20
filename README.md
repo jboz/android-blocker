@@ -4,6 +4,10 @@ Application Android (sans root) qui coupe l'accès Internet (Wi‑Fi **et** donn
 
 ## Aperçu
 
+<img src="app/src/main/res/drawable-nodpi/ic_launcher_art.png" alt="Icône d’Android Blocker : des ciseaux coupent un signal Wi-Fi" width="96">
+
+Cette icône apparaît dans l’en-tête de l’application et dans le lanceur Android.
+
 | Mode clair | Mode sombre |
 | :---: | :---: |
 | <img src="docs/screenshots/android-blocker-clair.png" alt="Android Blocker en mode clair, blocage désactivé et liste des applications" width="280"> | <img src="docs/screenshots/android-blocker-sombre.png" alt="Android Blocker en mode sombre, blocage actif et applications sélectionnées" width="280"> |
@@ -46,6 +50,10 @@ Limites :
 ./gradlew assembleDebug
 adb install -r app/build/outputs/apk/debug/app-debug.apk
 ```
+Android installe le package `com.banan4.androidblocker` comme une nouvelle
+application : les sélections et l’autorisation VPN de l’ancienne installation
+ne sont pas transférées.
+
 Prérequis : Android SDK (plateforme 36) et JDK 17 ou 25 pour exécuter le wrapper Gradle 9.3.1.
 Dans Android Studio, sélectionne ce JDK dans **Paramètres › Build, Execution, Deployment › Build Tools › Gradle › Gradle JDK**.
 En ligne de commande, utilise `JAVA_HOME`. Le code reste compilé pour Java 17 et l’appli prend toujours en charge Android 7.0 (API 24) minimum.

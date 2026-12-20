@@ -1,4 +1,4 @@
-package com.julien.coupenet
+package com.banan4.androidblocker
 
 import android.content.Context
 import androidx.core.content.edit

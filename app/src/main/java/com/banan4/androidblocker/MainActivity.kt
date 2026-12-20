@@ -1,4 +1,4 @@
-package com.julien.coupenet
+package com.banan4.androidblocker
 
 import android.Manifest
 import android.content.ActivityNotFoundException
@@ -25,7 +25,7 @@ import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.updatePadding
 import androidx.core.widget.addTextChangedListener
 import androidx.recyclerview.widget.LinearLayoutManager
-import com.julien.coupenet.databinding.ActivityMainBinding
+import com.banan4.androidblocker.databinding.ActivityMainBinding
 import java.util.concurrent.Executors
 
 class MainActivity : AppCompatActivity() {

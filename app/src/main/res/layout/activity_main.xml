@@ -53,7 +53,7 @@
             android:layout_height="64dp"
             android:layout_marginStart="8dp"
             android:importantForAccessibility="no"
-            app:srcCompat="@drawable/ic_signal_gate" />
+            app:srcCompat="@drawable/ic_launcher_art" />
 
         <androidx.appcompat.widget.AppCompatImageButton
             android:id="@+id/moreOptions"

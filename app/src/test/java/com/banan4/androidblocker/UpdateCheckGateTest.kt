@@ -1,4 +1,4 @@
-package com.julien.coupenet
+package com.banan4.androidblocker
 
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue

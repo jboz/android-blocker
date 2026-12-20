@@ -7,11 +7,11 @@ plugins {
 val releaseKeystore = System.getenv("SIGNING_KEYSTORE_PATH")?.let { file(it) }?.takeIf { it.exists() }
 
 android {
-    namespace = "com.julien.coupenet"
+    namespace = "com.banan4.androidblocker"
     compileSdk = 36
 
     defaultConfig {
-        applicationId = "com.julien.coupenet"
+        applicationId = "com.banan4.androidblocker"
         minSdk = 24
         targetSdk = 36
         versionCode = System.getenv("VERSION_CODE")?.toIntOrNull() ?: 1

@@ -1,4 +1,4 @@
-package com.julien.coupenet
+package com.banan4.androidblocker
 
 import android.content.Context
 import android.content.Intent
@@ -130,9 +130,9 @@ class BlockerVpnService : VpnService() {
 
     companion object {
         private const val TAG = "AndroidBlocker"
-        const val ACTION_START = "com.julien.coupenet.START"
-        const val ACTION_STOP = "com.julien.coupenet.STOP"
-        const val ACTION_STATE_CHANGED = "com.julien.coupenet.STATE_CHANGED"
+        const val ACTION_START = "com.banan4.androidblocker.START"
+        const val ACTION_STOP = "com.banan4.androidblocker.STOP"
+        const val ACTION_STATE_CHANGED = "com.banan4.androidblocker.STATE_CHANGED"
 
         @Volatile
         var isRunning = false
