@@ -53,6 +53,7 @@ En ligne de commande, utilise `JAVA_HOME`. Le code reste compilé pour Java 17 e
 ## Release automatique (GitHub Actions)
 Chaque push/merge sur `main` lance [.github/workflows/release.yml](.github/workflows/release.yml) :
 il compile l'APK signé et publie une release GitHub `v1.0.<n>` (`n` = numéro d'exécution, utilisé aussi comme `versionCode`).
+Les notes de release listent automatiquement les messages de commit depuis la release précédente : soignez donc vos messages de commit.
 
 À faire une seule fois : créer une clé de signature **et la garder précieusement** (sans elle, plus de mise à jour possible) :
 ```bash
